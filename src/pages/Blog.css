@@ -1,0 +1,138 @@
+.blog-intro {
+  margin-top: calc(-1 * var(--space-4));
+  font-size: 20px;
+  color: var(--text-secondary);
+}
+
+.blog-filters {
+  margin-top: var(--space-5);
+}
+
+/* one post per row, laid out like the projects spec sheet: date, text, cover */
+.blog-row {
+  position: relative;
+  display: grid;
+  grid-template-columns:
+    calc(var(--grid-size) * 4 + 1px)
+    minmax(0, 1fr)
+    calc(var(--grid-size) * 10 + 1px);
+  gap: calc(var(--grid-size) - 1px);
+  padding-block: var(--grid-size);
+  border-bottom: 1px solid var(--border);
+
+  @media (max-width: 860px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+}
+
+.blog-row:hover .spec-link {
+  color: var(--accent-strong);
+}
+
+.blog-date {
+  padding-top: 6px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--orange);
+}
+
+.blog-row-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.blog-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.blog-cover {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--bg-elevated-2);
+}
+
+.blog-empty {
+  padding-block: var(--grid-size);
+  color: var(--text-muted);
+}
+
+/* a post: a narrow reading column, with the cover running full width */
+.post {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.post-head,
+.post-body {
+  width: 100%;
+  max-width: calc(var(--grid-size) * 24 + 1px);
+  margin-inline: auto;
+}
+
+.post-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+
+  h1 {
+    margin: 0;
+    font-size: 48px;
+    line-height: 1.15;
+  }
+}
+
+.post-meta {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+
+  time {
+    color: var(--orange);
+  }
+}
+
+.post-summary {
+  font-size: 20px;
+}
+
+.post-cover {
+  width: 100%;
+  max-height: 70vh;
+  object-fit: cover;
+}
+
+.post-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  font-size: 18px;
+}
+
+.post-related {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  border-block: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}

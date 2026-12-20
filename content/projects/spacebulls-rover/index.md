@@ -3,7 +3,7 @@ name: UB SpaceBulls Rover
 order: 5
 status: complete
 dates: Sep 2024 – May 2026
-summary: The rover built by UB SpaceBulls, the university's student robotics club.
+summary: Led UB SpaceBulls' rover from one subteam to the whole project, with a Gazebo simulation so changes could be tested before the real robot.
 tags:
   - ROS 2
   - Gazebo

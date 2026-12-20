@@ -3,7 +3,7 @@ name: Catan Agent
 order: 6
 status: complete
 dates: Spring 2026
-summary: Catan Agent is an AI that taught itself to play Settlers of Catan through trial and error, combining a graph neural network with reinforcement learning.
+summary: An agent that taught itself Settlers of Catan, combining a graph neural network with reinforcement learning so it plays on any board layout.
 tags:
   - RL
   - GNN

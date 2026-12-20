@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { site, about, contact } from '../content'
 import Icon from '../components/ui/Icon'
-import IconLink from '../components/ui/IconLink'
 import './Contact.css'
 
 // show the address, not the scheme: mailto:me@x.com reads as me@x.com
@@ -44,7 +43,7 @@ export default function Contact() {
                   <Icon name={icon} /> {display(url)}
                 </a>
                 {label === 'Email' && (
-                  <button type="button" className="contact-copy" onClick={copyEmail}>
+                  <button type="button" className="btn" onClick={copyEmail}>
                     {copied ? 'Copied' : 'Copy'}
                   </button>
                 )}
@@ -58,12 +57,12 @@ export default function Contact() {
         </div>
       </dl>
 
-      {/* only rendered once a résumé is actually in public/ */}
+      {/* only rendered once a résumé is set in content/site/site.yaml */}
       {site.resume && (
-        <div className="contact-actions">
-          <IconLink href={site.resume} icon="documentation">
+        <div className="btn-row contact-actions">
+          <a href={site.resume} className="btn" target="_blank" rel="noreferrer">
             Résumé (PDF)
-          </IconLink>
+          </a>
         </div>
       )}
     </div>

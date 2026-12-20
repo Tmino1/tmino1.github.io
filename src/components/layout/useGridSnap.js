@@ -12,9 +12,21 @@ import { useLayoutEffect } from 'react'
 //   height: fixed-shape box (an image), moved and resized to whole rows
 //   offset: top edge on a row by shifting it visually, for a box whose container
 //           centers it, where a margin would only move it half as far
+//   width:  width rounded up to whole cells (buttons, so a hover fill's
+//           edges land on dot columns)
 //   end:    the footer, which sits at the bottom of the screen on short pages;
 //           there a margin can't move it, so it grows upward instead
 const TARGETS = [
+  ['.topbar', 'box'],
+  ['.btn', 'width'],
+  ['.btn-row', 'offset'],
+  ['.hero--image', 'box'],
+  ['.feed-header', 'box'],
+  ['.feed-row', 'box'],
+  ['.devlog-header', 'box'],
+  ['.devlog-entry', 'box'],
+  ['.blog-row', 'box'],
+  ['.post-related', 'box'],
   ['.panel', 'box'],
   ['.about-header', 'box'],
   ['.about-profile > div', 'box'],
@@ -26,7 +38,7 @@ const TARGETS = [
   ['.project-detail-meta', 'box'],
   ['.project-detail-nav', 'top'],
   ['.timeline-milestone', 'center'],
-  ['.hero-photo', 'offset'],
+  ['.hero:not(.hero--image) .hero-photo', 'offset'],
   ['.spec-side .project-snapshot', 'height'],
   ['.project-snapshot--placeholder', 'height'],
   ['.footer', 'end'],
@@ -71,6 +83,15 @@ function snap(root) {
       if (mode === 'offset') {
         if (getComputedStyle(el).position === 'static') el.style.position = 'relative'
         moved = nudge(el, 'top', 'snapOffset', up(topOf() - added(el, 'snapOffset'), grid)) || moved
+        continue
+      }
+
+      if (mode === 'width') {
+        const prev = el.style.width
+        el.style.width = ''
+        const natural = el.getBoundingClientRect().width
+        el.style.width = `${Math.ceil(natural / grid - 0.02) * grid}px`
+        moved = el.style.width !== prev || moved
         continue
       }
 

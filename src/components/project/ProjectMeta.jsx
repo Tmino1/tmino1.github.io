@@ -1,4 +1,3 @@
-import Icon from '../ui/Icon'
 import './ProjectMeta.css'
 
 export function ProjectId({ index }) {
@@ -57,28 +56,30 @@ export function ProjectSnapshot({ image, className = '' }) {
 const resolveLink = (link, label) =>
   typeof link === 'string' ? { href: link, label } : { label, ...link }
 
-export function ProjectLinks({ links = {} }) {
+export function ProjectLinks({ links = {}, children }) {
   const github = resolveLink(links.github, 'GitHub')
   const live = resolveLink(links.live, 'Live')
-  if (!github.href && !live.href) return null
+  if (!github.href && !live.href && !children) return null
   return (
-    <div className="project-links">
-      {github.href && (
-        <a href={github.href} target="_blank" rel="noreferrer">
-          <Icon name="github" /> {github.label}
-        </a>
-      )}
-      {live.href && (
-        <a href={live.href} target="_blank" rel="noreferrer">
-          <Icon name="external-link" /> {live.label}
-        </a>
-      )}
+    <div className="btn-row project-links">
+      {children}
+      {[github, live]
+        .filter((link) => link.href)
+        .map(({ href, label }) => (
+          <a key={label} className="btn" href={href} target="_blank" rel="noreferrer">
+            {label}
+          </a>
+        ))}
     </div>
   )
 }
 
 export function ProjectSpecs({ specs, tags, dates }) {
-  const rows = [...Object.entries(specs), ['Stack', tags.join(', ')], ['Dates', dates]]
+  const rows = [
+    ...Object.entries(specs ?? {}),
+    ...(tags?.length ? [['Stack', tags.join(', ')]] : []),
+    ...(dates ? [['Dates', dates]] : []),
+  ]
   return (
     <dl className="project-specs">
       {rows.map(([label, value]) => (

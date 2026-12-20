@@ -3,7 +3,7 @@ name: Fly MHW
 order: 7
 status: prototype
 dates: Sep 2026 – Present
-summary: An experiment in designing a neural network that can play Monster Hunter World against multiple monsters using multiple weapons.
+summary: A mixture-of-experts network learning to play Monster Hunter World across monsters and weapons, trained with imitation and reinforcement learning.
 tags:
   - Python
   - RL

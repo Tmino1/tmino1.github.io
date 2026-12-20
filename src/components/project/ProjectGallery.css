@@ -109,7 +109,7 @@
   height: 6px;
   padding: 0;
   border: none;
-  border-radius: 50%;
+  border-radius: 0;
   background: var(--text-muted);
   cursor: pointer;
   transition: background 0.15s, width 0.15s;

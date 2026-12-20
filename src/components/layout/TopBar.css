@@ -1,65 +1,58 @@
+/* a square bar two grid rows tall; the current page is a solid accent segment
+   running the bar's full height, its sides on dot columns */
 .topbar {
   position: sticky;
   top: var(--space-4);
   z-index: 10;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
+  gap: 0 var(--space-4);
+  box-sizing: border-box;
+  min-height: calc(var(--grid-size) * 2 + 1px);
   margin-top: var(--space-5);
-  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-5);
-  border-radius: var(--radius-pill);
+  padding-left: var(--space-5);
+  overflow: hidden;
   background: rgba(25, 25, 25, 0.65);
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--border);
   backdrop-filter: var(--panel-blur);
   -webkit-backdrop-filter: var(--panel-blur);
   box-shadow: var(--shadow);
 
-  @media (max-width: 480px) {
+  @media (max-width: 600px) {
+    padding-left: 0;
     justify-content: center;
-    padding: var(--space-3);
-    border-radius: var(--radius-lg);
   }
 }
 
 .topbar-name {
+  align-self: center;
   font-family: var(--mono);
   font-size: 15px;
   color: var(--text);
   white-space: nowrap;
+
+  @media (max-width: 600px) {
+    width: 100%;
+    padding-top: var(--space-2);
+    text-align: center;
+  }
 }
 
 .topbar-nav {
   display: flex;
-  gap: var(--space-1);
   flex-wrap: wrap;
   justify-content: flex-end;
 
-  @media (max-width: 480px) {
+  @media (max-width: 600px) {
     justify-content: center;
-    width: 100%;
   }
 }
 
-.topbar-pill {
-  font-family: var(--mono);
-  font-size: 14px;
-  text-decoration: none;
-  color: var(--text-secondary);
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-pill);
-  transition:
-    background 0.15s ease,
-    color 0.15s ease;
-}
-
-.topbar-pill:hover {
-  color: var(--text);
-  background: var(--bg-elevated-2);
-}
-
-.topbar-pill.is-active {
-  color: var(--bg);
-  background: var(--accent);
+.topbar-link.btn {
+  justify-content: center;
+  height: auto;
+  min-height: var(--grid-size);
+  align-self: stretch;
 }
