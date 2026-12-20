@@ -1,0 +1,22 @@
+# Site-wide details. File paths are relative to this folder.
+name: Travis Minor
+title: Travis Minor — Roboticist
+tagline: Interested in the combination of classical and agentic approaches to autonomy.
+email: travisminor10@gmail.com
+location: Buffalo, NY
+status: Open to summer 2027 internships
+photo: photo.jpg
+resume: Travis_Minor_Resume.pdf
+hero:
+  image: ../projects/vision-inspect/photos/01-culvert-inspection.jpg
+  caption: Spot inspecting a culvert, VISION-Inspect
+contact:
+  - label: Email
+    url: mailto:travisminor10@gmail.com
+    icon: mail
+  - label: GitHub
+    url: https://github.com/tmino1
+    icon: github
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/travis-minor-116402297/
+    icon: linkedin

@@ -1,16 +1,3 @@
-.project-detail-back,
-.project-detail-nav a {
-  font-family: var(--mono);
-  font-size: 14px;
-  color: var(--accent);
-  text-decoration: none;
-}
-
-.project-detail-back:hover,
-.project-detail-nav a:hover {
-  color: var(--accent-strong);
-}
-
 .project-detail-header {
   margin-bottom: var(--space-5);
 }
@@ -74,7 +61,6 @@ img.project-snapshot.project-detail-snapshot {
 }
 
 .project-detail-nav {
-  display: flex;
   justify-content: space-between;
   gap: var(--space-4);
   margin-top: var(--space-7);
@@ -84,19 +70,92 @@ img.project-snapshot.project-detail-snapshot {
   border-top: 1px solid var(--border);
 }
 
-.project-detail-back,
-.project-detail-nav a {
-  display: inline-flex;
-  align-items: center;
-  padding: var(--space-2) var(--space-4);
-  background: var(--accent-bg);
-  border: 1px solid var(--accent-border);
-  border-radius: var(--radius-pill);
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
+.project-detail-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
 }
 
-.project-detail-back:hover,
-.project-detail-nav a:hover {
-  background: var(--bg-elevated-2);
-  border-color: var(--accent);
+/* dev log: a header strip like the number · status one, then a timeline whose
+   line runs down a dot column */
+.devlog {
+  margin-top: var(--space-7);
+}
+
+.devlog-header {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  border-block: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.devlog-label {
+  color: var(--orange);
+}
+
+.devlog-list {
+  margin: 0;
+  padding: var(--space-5) 0 0;
+  list-style: none;
+}
+
+.devlog-entry {
+  display: grid;
+  grid-template-columns: calc(var(--grid-size) * 5) minmax(0, 1fr);
+  scroll-margin-top: calc(var(--grid-size) * 4);
+
+  @media (max-width: 600px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.devlog-date {
+  padding-top: 4px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.devlog-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: 0 0 var(--space-6) var(--grid-size);
+  border-left: 1px solid var(--border);
+
+  h3 {
+    margin: 0;
+    font-size: 20px;
+  }
+}
+
+/* the square marker on the line; the newest entry's is orange */
+.devlog-body::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: -6px;
+  width: 11px;
+  height: 11px;
+  background: var(--text-muted);
+}
+
+.devlog-entry:first-child .devlog-body::before {
+  background: var(--orange);
+}
+
+.devlog-body .prose img {
+  max-width: min(100%, calc(var(--grid-size) * 20));
+}
+
+.devlog-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
 }

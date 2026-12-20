@@ -1,0 +1,55 @@
+# Experience page.
+education:
+  degree: B.S. Computer Science
+  minors: Minor in Robotics and Math
+  school: University at Buffalo
+  start: 2023-08
+  end: 2026-12
+experience:
+  - role: Undergraduate Researcher
+    org: DRONESLab, University at Buffalo
+    location: Buffalo, NY
+    start: 2026-06
+    end: Present
+    bullets:
+      - Extending the lab's published VISION infrastructure-inspection system for Boston Dynamics Spot with adaptive perception and defect detection that generalizes to new settings
+      - Built Open-Spot's Spot Operator, an open-source full-stack teleoperation and control framework that the lab's ongoing research runs on
+  - role: Technical Advisor
+    org: NASA LunaBotics & UB SpaceBulls Robotics Club
+    location: Buffalo, NY
+    start: 2026-06
+    end: Present
+    bullets:
+      - Advise the incoming LunaBotics and SpaceBulls leads on navigation, SLAM and system architecture, keeping designs consistent between leadership changes
+  - role: Undergraduate Student Assistant
+    org: Digital Manufacturing Lab, University at Buffalo
+    location: Buffalo, NY
+    start: 2026-05
+    end: Present
+    bullets:
+      - Maintain and repair a fleet of 3D printers (Prusa MK4/XL, Markforged Two, Formlabs resin), diagnosing hardware and material-jetting issues
+      - Fulfill student and faculty work orders, advising on material selection and preparing CAD models so parts can be printed
+  - role: Autonomy Lead
+    org: NASA LunaBotics
+    location: Buffalo, NY
+    start: 2025-09
+    end: 2026-05
+    bullets:
+      - Built an autonomous navigation stack for a lunar rover on Jetson Orin, integrating RTAB-Map visual SLAM, Nav2 path planning, and EKF fusion of ZED2i stereo camera and odometry data
+      - Fixed TF frame conflicts and wrote a custom recovery behavior tree so the rover could reliably localize and drive over unstructured terrain
+      - Led the subteam's integration effort, taking the system from non-functional to competition-ready under a hard SAR deadline
+  - role: Project Lead
+    org: UB SpaceBulls Robotics Club
+    location: Buffalo, NY
+    start: 2025-09
+    end: 2026-05
+    bullets:
+      - Led 15 engineers across 4 subteams, hitting key milestones 20% ahead of schedule
+  - role: Team Lead
+    org: UB SpaceBulls Robotics Club
+    location: Buffalo, NY
+    start: 2024-09
+    end: 2025-05
+    bullets:
+      - Led a 10-engineer subteam
+      - Developed embedded systems software and a rover simulation prototype in ROS and Gazebo, cutting system latency by 30% and improving performance by 15%

@@ -1,65 +1,56 @@
+/* a square bar two grid rows tall; links are one row tall, centred, with
+   half a row of space around the current page's fill */
 .topbar {
   position: sticky;
   top: var(--space-4);
   z-index: 10;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
+  gap: 0 var(--space-4);
+  box-sizing: border-box;
+  min-height: calc(var(--grid-size) * 2 + 1px);
   margin-top: var(--space-5);
-  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-5);
-  border-radius: var(--radius-pill);
+  padding: 0 calc(var(--grid-size) / 2) 0 var(--space-5);
+  overflow: hidden;
   background: rgba(25, 25, 25, 0.65);
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--border);
   backdrop-filter: var(--panel-blur);
   -webkit-backdrop-filter: var(--panel-blur);
   box-shadow: var(--shadow);
 
-  @media (max-width: 480px) {
+  @media (max-width: 600px) {
+    padding: 0 0 calc(var(--grid-size) / 2);
     justify-content: center;
-    padding: var(--space-3);
-    border-radius: var(--radius-lg);
   }
 }
 
 .topbar-name {
+  align-self: center;
   font-family: var(--mono);
   font-size: 15px;
   color: var(--text);
   white-space: nowrap;
+
+  @media (max-width: 600px) {
+    width: 100%;
+    padding-top: var(--space-2);
+    text-align: center;
+  }
 }
 
 .topbar-nav {
   display: flex;
-  gap: var(--space-1);
+  align-items: center;
   flex-wrap: wrap;
   justify-content: flex-end;
 
-  @media (max-width: 480px) {
+  @media (max-width: 600px) {
     justify-content: center;
-    width: 100%;
   }
 }
 
-.topbar-pill {
-  font-family: var(--mono);
-  font-size: 14px;
-  text-decoration: none;
-  color: var(--text-secondary);
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-pill);
-  transition:
-    background 0.15s ease,
-    color 0.15s ease;
-}
-
-.topbar-pill:hover {
-  color: var(--text);
-  background: var(--bg-elevated-2);
-}
-
-.topbar-pill.is-active {
-  color: var(--bg);
-  background: var(--accent);
+.topbar-link.btn {
+  justify-content: center;
 }

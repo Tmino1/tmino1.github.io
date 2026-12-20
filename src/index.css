@@ -38,6 +38,7 @@
   --yellow: #b77e64;
   --red: #de6e7c;
   --bright-yellow: #d68c67; /* the scheme's closest color to Spot's yellow */
+  --orange: var(--bright-yellow); /* marks dev logs and blog posts */
 
   /* --- borders / shadow --- */
   --border: #2e2e2e;
@@ -48,10 +49,11 @@
     0 0 0 1px var(--accent-border), 0 0 24px -6px rgba(96, 153, 192, 0.35);
 
   /* --- radius scale (bento / pill language) --- */
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 22px;
-  --radius-pill: 999px;
+  /* square corners throughout; only the screen frame below stays rounded */
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-pill: 0;
 
   /* --- screen frame: the black "desktop" gap + rounded bordered screen --- */
   --frame-gap: 16px;
@@ -161,4 +163,135 @@ code {
 .icon {
   width: 1em;
   height: 1em;
+}
+
+/* the site's one button style: a lowercase mono label in brackets that fills
+   with the accent on hover. Widths are rounded up to whole grid cells by
+   useGridSnap, so the fill's edges land on dot columns. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  height: var(--grid-size);
+  padding: 0 6px;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1;
+  color: var(--accent);
+  text-decoration: none;
+  text-transform: lowercase;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.btn::before {
+  content: '[';
+  margin-right: 0.6em;
+}
+
+.btn::after {
+  content: ']';
+  margin-left: 0.6em;
+}
+
+.btn:hover,
+.btn.is-active {
+  color: var(--bg);
+  background: var(--accent);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent-border);
+  outline-offset: 2px;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0;
+}
+
+/* text rendered from Markdown: project write-ups, dev logs, blog posts */
+.prose {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+
+  > * {
+    margin: 0;
+  }
+
+  h2,
+  h3 {
+    margin-top: var(--space-3);
+  }
+
+  h3 {
+    font-size: 20px;
+  }
+
+  p,
+  li {
+    color: var(--text-secondary);
+  }
+
+  > p:first-child {
+    color: var(--text);
+  }
+
+  a {
+    color: var(--accent);
+  }
+
+  a:hover {
+    color: var(--accent-strong);
+  }
+
+  ul,
+  ol {
+    padding-left: 1.2em;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  pre {
+    overflow-x: auto;
+    padding: var(--space-4) var(--space-5);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+  }
+
+  pre code {
+    display: block;
+    padding: 0;
+    background: none;
+  }
+
+  blockquote {
+    padding-left: var(--space-4);
+    border-left: 1px solid var(--border);
+  }
+}
+
+/* a small label (dev log and blog tags), not a button */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
 }

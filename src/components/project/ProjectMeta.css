@@ -86,32 +86,10 @@ img.project-snapshot {
   font-size: 13px;
 }
 
-.project-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-}
-
-/* same pill as the project page's back / prev / next links */
-.project-links a {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-4);
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 1px solid var(--accent-border);
-  border-radius: var(--radius-pill);
-  text-decoration: none;
+.project-devlog-count {
   font-family: var(--mono);
-  font-size: 14px;
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
-}
-
-.project-links a:hover {
-  color: var(--accent-strong);
-  background: var(--bg-elevated-2);
-  border-color: var(--accent);
+  font-size: 13px;
+  color: var(--orange);
 }
 
 .project-specs {

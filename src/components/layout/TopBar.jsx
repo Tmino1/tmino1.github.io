@@ -5,6 +5,7 @@ import './TopBar.css'
 const links = [
   { to: '/', label: 'Home', end: true },
   { to: '/projects', label: 'Projects' },
+  { to: '/blog', label: 'Blog' },
   { to: '/experience', label: 'Experience' },
   { to: '/contact', label: 'Contact' },
 ]
@@ -19,9 +20,7 @@ export default function TopBar() {
             key={to}
             to={to}
             end={end}
-            className={({ isActive }) =>
-              `topbar-pill${isActive ? ' is-active' : ''}`
-            }
+            className={({ isActive }) => `btn topbar-link${isActive ? ' is-active' : ''}`}
           >
             {label}
           </NavLink>

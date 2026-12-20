@@ -67,28 +67,6 @@
   color: var(--accent-strong);
 }
 
-.contact-copy {
-  padding: 2px 8px;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  background: none;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  cursor: pointer;
-  transition: color 0.15s, border-color 0.15s;
-}
-
-.contact-copy:hover {
-  color: var(--accent);
-  border-color: var(--accent-border);
-}
-
 .contact-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
   margin-top: var(--space-5);
 }
