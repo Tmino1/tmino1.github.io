@@ -21,6 +21,16 @@ import { Marked } from 'marked'
 const VIRTUAL_ID = 'virtual:content'
 const RESOLVED_ID = '\0' + VIRTUAL_ID
 const TEXT_EXT = /\.(md|ya?ml)$/i
+const MIME = {
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.png': 'image/png',
+  '.gif': 'image/gif',
+  '.webp': 'image/webp',
+  '.avif': 'image/avif',
+  '.svg': 'image/svg+xml',
+  '.pdf': 'application/pdf',
+}
 const IMAGE_EXT = /\.(jpe?g|png|gif|webp|avif|svg)$/i
 const DATE_PREFIX = /^(\d{4}-\d{2}-\d{2})-(.+)$/
 
@@ -239,6 +249,8 @@ export default function content() {
         const file = urlToFile.get(url)
         if (!file) return next()
         res.setHeader('Cache-Control', 'no-cache')
+        // browsers refuse to draw an SVG served without its type
+        res.setHeader('Content-Type', MIME[path.extname(file).toLowerCase()] ?? 'application/octet-stream')
         fs.createReadStream(file).pipe(res)
       })
     },
