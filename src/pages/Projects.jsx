@@ -18,7 +18,7 @@ export default function Projects() {
           <span>Index / Project</span>
           <span>Specs</span>
         </div>
-        {projects.map(({ slug, name, description, tags, images, links, status, dates, specs }, i) => (
+        {projects.map(({ slug, name, summary, tags, images, links, status, dates, specs }, i) => (
           <article key={slug} className="spec">
             <ProjectId index={i} />
 
@@ -30,7 +30,7 @@ export default function Projects() {
                 </Link>
               </h2>
               <ProjectStatus status={status} />
-              <p>{description}</p>
+              <p>{summary}</p>
               <ProjectLinks links={links} />
             </div>
 

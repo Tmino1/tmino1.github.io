@@ -1,0 +1,51 @@
+# Home page About section, profile table and skills.
+heading: About
+paragraphs:
+  - "I'm a Computer Science student at the University at Buffalo. I write software for robots that have to work outside a lab: navigation, SLAM, teleoperation, and control systems that fail safely instead of catastrophically."
+  - Right now I'm doing research at DRONESLab, working on autonomy for quadruped robots. Before that, I worked on rovers for two robotics clubs at UB — leading autonomy for the NASA LunaBotics rover, and leading the whole project for the SpaceBulls rover.
+looking: I finish my B.S. in December 2026, then I'm continuing at UB for an M.S. in Engineering Sciences (Robotics). I'm looking for a summer 2027 robotics internship — something in navigation, SLAM, or safety-critical control for robots that operate outside a lab.
+profile:
+  Based in: Buffalo, NY
+  Studying: B.S. Computer Science, University at Buffalo
+  Minors: Robotics, Math
+  Graduating: Dec 2026
+  Next: M.S. Engineering Sciences (Robotics), applying for Spring 2027
+  Currently: Undergraduate Researcher, DRONESLab
+  Focus: Navigation, SLAM, teleoperation, safety-critical control
+skills:
+  - group: Languages
+    items:
+      - name: Python
+        level: advanced
+      - name: C++
+        level: intermediate
+      - name: C
+        level: intermediate
+      - name: Nix
+        level: intermediate
+      - name: Bash
+        level: intermediate
+  - group: Robotics
+    items:
+      - name: ROS 2
+        level: advanced
+      - name: Nav2
+        level: advanced
+      - name: RTAB-Map
+        level: advanced
+      - name: micro-ROS
+        level: intermediate
+  - group: Simulation & CAD
+    items:
+      - name: Gazebo
+        level: intermediate
+      - name: Isaac Sim
+        level: beginner
+      - name: Fusion 360
+        level: intermediate
+  - group: Systems
+    items:
+      - name: Linux (Ubuntu, NixOS)
+        level: advanced
+      - name: Docker
+        level: intermediate

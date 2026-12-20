@@ -1,0 +1,4 @@
+# Caption for each photo, by file name.
+01-mean-return.png: "Mean return over the fine-tuning run: the agent keeps gaining as its opponents get stronger."
+02-policy-entropy.png: Policy entropy falling as the agent commits to a strategy instead of exploring.
+03-losses-by-phase.png: Policy and value-function loss across all eight curriculum phases.

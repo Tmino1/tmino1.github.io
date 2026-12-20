@@ -15,7 +15,7 @@ export default function ProjectDetail() {
   const index = projects.findIndex((project) => project.slug === slug)
   if (index === -1) return <NotFound />
 
-  const { name, description, tags, images, links, status, dates, specs } = projects[index]
+  const { name, html, tags, images, links, status, dates, specs } = projects[index]
   const prev = projects[index - 1]
   const next = projects[index + 1]
 
@@ -38,7 +38,7 @@ export default function ProjectDetail() {
 
       <div className="project-detail-body">
         <div className="project-detail-text">
-          <p>{description}</p>
+          <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />
           <ProjectLinks links={links} />
         </div>
         <ProjectSpecs specs={specs} tags={tags} dates={dates} />

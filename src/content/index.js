@@ -1,32 +1,22 @@
-import photos from 'virtual:project-photos'
-import content from './content.json'
+import content from 'virtual:content'
 
-export const site = content.site
-export const about = content.about
-export const skills = content.skills
-// an explicit `images` list in content.json wins (to control photo order);
-// otherwise use whatever is in public/projects/<slug>/. `captions` is keyed by
-// file name, so a caption survives the photo being reordered or renamed.
-const withImages = (project) => {
-  const sources = project.images ?? photos[project.slug] ?? []
-  const captions = project.captions ?? {}
-  return sources.map((src) => ({
-    src,
-    caption: captions[src.slice(src.lastIndexOf('/') + 1)] ?? '',
-  }))
-}
+// Everything here comes from the files in content/ (see plugins/content.js).
+export const { site, about, skills, education, experience, contact, posts } = content
 
 // projects are listed by their `order` number (lowest first); ones without
-// a number go last, and ties keep their position in content.json.
-export const projects = content.projects
-  .toSorted((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity))
-  .map((project) => ({
-    ...project,
-    images: withImages(project),
-  }))
-export const education = content.education
-export const experience = content.experience
-export const contact = content.contact
+// a number go last
+export const projects = content.projects.toSorted(
+  (a, b) => (a.order ?? Infinity) - (b.order ?? Infinity),
+)
+
+// every project's dev log entries in one list, newest first
+export const devlog = projects
+  .flatMap((project) =>
+    project.devlog.map((entry) => ({ ...entry, project: { slug: project.slug, name: project.name } })),
+  )
+  .sort((a, b) => b.date.localeCompare(a.date))
 
 export const getProjectBySlug = (slug) =>
   projects.find((project) => project.slug === slug)
+
+export const getPostBySlug = (slug) => posts.find((post) => post.slug === slug)

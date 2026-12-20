@@ -1,0 +1,3 @@
+# Caption for each photo, by file name.
+01-go2.png: Onboard lidar point cloud in RViz, colored by height, with the Go2's model in the corridor it just mapped.
+02-supervisor-abort.png: "Costmap replay of a run: the first plan (blue) against the actual track (green), stopping short of the goal footprint."
