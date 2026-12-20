@@ -18,7 +18,6 @@ import { useLayoutEffect } from 'react'
 //           there a margin can't move it, so it grows upward instead
 const TARGETS = [
   ['.topbar', 'box'],
-  ['.btn', 'width'],
   ['.btn-row', 'offset'],
   ['.hero--image', 'box'],
   ['.feed-header', 'box'],
